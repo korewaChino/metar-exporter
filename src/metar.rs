@@ -21,6 +21,8 @@ pub struct Metar {
     pub wdir: f32,
     // wind speed in knots
     pub wspd: f32,
+    // altimeter
+    pub altim: f32,
 }
 
 pub type MetarResponse = Vec<Metar>;

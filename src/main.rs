@@ -39,6 +39,12 @@ async fn main() -> Result<()> {
     let wspd_gauge: GaugeVec =
         register_gauge_vec!("metar_wind_speed_knots", "Wind speed in knots", &["icao"])?;
 
+    let altim: GaugeVec = register_gauge_vec!(
+        "metar_altimeter",
+        "Altimeter in hPa (hectopascals)",
+        &["icao"]
+    )?;
+
     let receipt: GaugeVec = register_gauge_vec!(
         "metar_receipt_timestamp",
         "Timestamp of the last METAR receipt",
@@ -66,6 +72,7 @@ async fn main() -> Result<()> {
                     dewp_gauge.with_label_values(&[icao]).set(metar.dewp as f64);
                     wdir_gauge.with_label_values(&[icao]).set(metar.wdir as f64);
                     wspd_gauge.with_label_values(&[icao]).set(metar.wspd as f64);
+                    altim.with_label_values(&[icao]).set(metar.altim as f64);
                     receipt
                         .with_label_values(&[icao])
                         .set(metar.receipt_time.timestamp() as f64);
