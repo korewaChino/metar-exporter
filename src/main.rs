@@ -17,7 +17,7 @@ async fn main() -> Result<()> {
 
     let client = Client::new();
 
-    let binding = "0.0.0.0:9184".parse().unwrap();
+    let binding = "0.0.0.0:9100".parse().unwrap();
     let exporter = prometheus_exporter::start(binding)?;
 
     let temp_gauge: GaugeVec = register_gauge_vec!(
