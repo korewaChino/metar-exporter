@@ -8,5 +8,6 @@ RUN cargo build --release
 FROM debian:latest
 WORKDIR /app
 COPY --from=builder /app/target/release/metar-exporter /app
+RUN apt update && apt install -y ca-certificates
 
 CMD ["/app/metar-exporter"]
