@@ -13,7 +13,8 @@ async fn main() -> Result<()> {
         .with_max_level(tracing::Level::INFO)
         .init();
 
-    let icao_id = env::var("ICAO_ID").expect("ICAO_ID environment variable must be set");
+    let icao_ids_raw = env::var("ICAO_ID").expect("ICAO_ID environment variable must be set");
+    let icao_ids: Vec<&str> = icao_ids_raw.split(',').map(str::trim).collect();
 
     let client = Client::new();
 
@@ -56,7 +57,7 @@ async fn main() -> Result<()> {
         let guard = tokio::task::block_in_place(|| exporter.wait_request());
         tracing::info!("Attempting to fetch METAR data");
 
-        match fetch_metars(&client, &[icao_id.as_str()]).await {
+        match fetch_metars(&client, &icao_ids).await {
             Ok(metars) => {
                 for metar in &metars {
                     let icao = metar.icao_id.as_str();
