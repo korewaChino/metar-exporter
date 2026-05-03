@@ -3,7 +3,9 @@ WORKDIR /app
 LABEL org.opencontainers.image.source="https://github.com/korewaChino/metar-exporter"
 COPY . .
 
-RUN cargo build --release
+RUN --mount=type=cache,target=/usr/local/cargo/registry \
+    --mount=type=cache,target=/app/target \
+    cargo build --release
 
 FROM debian:latest
 WORKDIR /app
